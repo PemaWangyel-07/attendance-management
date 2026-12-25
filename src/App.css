@@ -288,3 +288,8 @@ body {
 .absent-all:hover {
   background-color: #fee2e2;
 }
+
+.stat-card.rate {
+  background-color: #f5f3ff;
+  color: #5b21b6;
+}

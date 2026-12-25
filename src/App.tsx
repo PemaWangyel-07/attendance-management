@@ -75,6 +75,8 @@ useEffect(() => {
       const totalStudents = students.length;
       const presentCount = students.filter((s) => s.status === "Present").length;
       const absentCount = students.filter((s) => s.status === "Absent").length;
+      const attendanceRate =
+  totalStudents === 0 ? 0 : Math.round((presentCount / totalStudents) * 100);
 
       const filteredStudents = students.filter((s) => {
   const matchesSearch =
@@ -106,6 +108,10 @@ useEffect(() => {
         <div className="stat-card absent">
           <span className="stat-label">Absent</span>
           <span className="stat-number">{absentCount}</span>
+        </div>
+        <div className="stat-card rate">
+          <span className="stat-label">Attendance Rate</span>
+          <span className="stat-number">{attendanceRate}%</span>
         </div>
       </div>
       
