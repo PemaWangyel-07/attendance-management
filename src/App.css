@@ -220,3 +220,71 @@ body {
   color: #ffffff;
   border-color: #2563eb;
 }
+
+/* Bulk action buttons */
+.bulk-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto; /* Pushes these buttons to the right side */
+}
+
+.bulk-btn {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  background-color: #ffffff;
+}
+
+.present-all {
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.present-all:hover {
+  background-color: #d1fae5;
+}
+
+.absent-all {
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+.absent-all:hover {
+  background-color: #fee2e2;
+}
+
+/* Bulk action buttons */
+.bulk-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto; /* Pushes these buttons to the right side */
+}
+
+.bulk-btn {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  background-color: #ffffff;
+}
+
+.present-all {
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.present-all:hover {
+  background-color: #d1fae5;
+}
+
+.absent-all {
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+.absent-all:hover {
+  background-color: #fee2e2;
+}

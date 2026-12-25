@@ -43,6 +43,12 @@ useEffect(() => {
         setStudents(students.filter((student) => student.id !== id));
       }
 
+      function markAll(status: "Present" | "Absent") {
+        setStudents(
+          students.map((student) => ({ ...student, status }))
+        );
+      }
+
       function addStudent(e: React.FormEvent) {
         e.preventDefault();
         if (!newId.trim()  || !newName.trim()) return;
@@ -151,6 +157,21 @@ useEffect(() => {
         >
           Absent
         </button>
+
+        <div className="bulk-actions">
+          <button
+            className="bulk-btn present-all"
+            onClick={() => markAll("Present")}
+          >
+            Mark All Present
+          </button>
+          <button
+            className="bulk-btn absent-all"
+            onClick={() => markAll("Absent")}
+          >
+            Mark All Absent
+          </button>
+        </div>
       </div>
 
      <ul className="student-list">
