@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 interface Student {
@@ -14,8 +14,16 @@ const initialStudents: Student[] = [
 ];
 
 function App() {
-      const [students, setStudents] = useState<Student[]>(initialStudents);
+      const [students, setStudents] = useState<Student[]>(() => {
+  const saved = localStorage.getItem("students");
+  return saved ? JSON.parse(saved) : initialStudents;
+});
+
+useEffect(() => {
+  localStorage.setItem("students", JSON.stringify(students));
+}, [students]);
       const [searchTerm, setSearchTerm] = useState("");
+      const [filterStatus, setFilterStatus] = useState<"All" | "Present" | "Absent">("All");
       const [newId, setNewId] = useState("");
       const [newName, setNewName] = useState("");
 
@@ -27,12 +35,23 @@ function App() {
         ? {...student, status: student.status === "Present" ? "Absent" : "Present" }
         : student
         )
+
       );
+      }
+
+      function deleteStudent(id: string) {
+        setStudents(students.filter((student) => student.id !== id));
       }
 
       function addStudent(e: React.FormEvent) {
         e.preventDefault();
         if (!newId.trim()  || !newName.trim()) return;
+
+        const idExists = students.some((student) => student.id === newId.trim());
+        if (idExists) {
+          alert(`A student with ID "${newId.trim()}" already exists!`);
+          return;
+        }
 
         const newStudent: Student = {
           id: newId.trim(), 
@@ -51,11 +70,16 @@ function App() {
       const presentCount = students.filter((s) => s.status === "Present").length;
       const absentCount = students.filter((s) => s.status === "Absent").length;
 
-      const filteredStudents = students.filter(
-        (s) =>
-        s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        s.id.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+      const filteredStudents = students.filter((s) => {
+  const matchesSearch =
+    s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    s.id.toLowerCase().includes(searchTerm.toLowerCase());
+
+  const matchesStatus =
+    filterStatus === "All" || s.status === filterStatus;
+
+  return matchesSearch && matchesStatus;
+});
 
   return (
     <div className="app-container">
@@ -107,6 +131,27 @@ function App() {
       value={searchTerm}
       onChange={(e) => setSearchTerm(e.target.value)}
       />
+    
+    <div className="filter-buttons">
+        <button
+          className={`filter-btn ${filterStatus === "All" ? "active" : ""}`}
+          onClick={() => setFilterStatus("All")}
+        >
+          All
+        </button>
+        <button
+          className={`filter-btn ${filterStatus === "Present" ? "active" : ""}`}
+          onClick={() => setFilterStatus("Present")}
+        >
+          Present
+        </button>
+        <button
+          className={`filter-btn ${filterStatus === "Absent" ? "active" : ""}`}
+          onClick={() => setFilterStatus("Absent")}
+        >
+          Absent
+        </button>
+      </div>
 
      <ul className="student-list">
         {filteredStudents.map((student) => (
@@ -123,14 +168,24 @@ function App() {
                 {student.status}
               </span>
             </div>
-            <button
-              className={`toggle-btn ${
-                student.status === "Present" ? "btn-absent" : "btn-present"
-              }`}
-              onClick={() => toggleAttendance(student.id)}
-            >
-              Mark {student.status === "Present" ? "Absent" : "Present"}
-            </button>
+
+            <div className="student-actions">
+              <button
+                className={`toggle-btn ${
+                  student.status === "Present" ? "btn-absent" : "btn-present"
+                }`}
+                onClick={() => toggleAttendance(student.id)}
+              >
+                Mark {student.status === "Present" ? "Absent" : "Present"}
+              </button>
+              <button
+                className="delete-btn"
+                onClick={() => deleteStudent(student.id)}
+              >
+                Delete
+              </button>
+            </div>
+            
           </li>
         ))}
       </ul>
