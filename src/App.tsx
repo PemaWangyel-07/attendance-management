@@ -26,6 +26,9 @@ useEffect(() => {
       const [filterStatus, setFilterStatus] = useState<"All" | "Present" | "Absent">("All");
       const [newId, setNewId] = useState("");
       const [newName, setNewName] = useState("");
+      const [selectedDate, setSelectedDate] = useState(
+  new Date().toISOString().split("T")[0]
+);
 
 
       function toggleAttendance(id: string) {
@@ -46,6 +49,19 @@ useEffect(() => {
       function markAll(status: "Present" | "Absent") {
         setStudents(
           students.map((student) => ({ ...student, status }))
+        );
+      }
+
+      function editStudentName(id: string, currentName: string) {
+        const updatedName = prompt("Enter the updated student name:", currentName);
+        if (!updatedName || !updatedName.trim()) return;
+
+        setStudents(
+          students.map((student) =>
+            student.id === id
+              ? { ...student, name: updatedName.trim() }
+              : student
+          )
         );
       }
 
@@ -95,6 +111,17 @@ useEffect(() => {
       <h1>Student Attendance Management System</h1>
       <p>Welcome! Let's build this step by step.</p>
       
+      <div className="date-row">
+        <label htmlFor="attendance-date">Date:</label>
+        <input
+          id="attendance-date"
+          type="date"
+          value={selectedDate}
+          onChange={(e) => setSelectedDate(e.target.value)}
+        />
+      </div>
+
+      <div className="stats-row"></div>
 
       <div className="stats-row">
         <div className="stat-card total">
@@ -149,6 +176,8 @@ useEffect(() => {
           className={`filter-btn ${filterStatus === "All" ? "active" : ""}`}
           onClick={() => setFilterStatus("All")}
         >
+
+          
           All
         </button>
         <button
@@ -205,6 +234,15 @@ useEffect(() => {
               >
                 Mark {student.status === "Present" ? "Absent" : "Present"}
               </button>
+
+              <button
+                className="edit-btn"
+                onClick={() => editStudentName(student.id, student.name)}
+              >
+                Edit
+              </button>
+
+              
               <button
                 className="delete-btn"
                 onClick={() => deleteStudent(student.id)}
