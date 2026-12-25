@@ -58,19 +58,33 @@ function App() {
     );
 
   return (
-    <div>
+    <div className="app-container">
+      
       <h1>Student Attendance Management System</h1>
       <p>Welcome! Let's build this step by step.</p>
       
-      <p>Total Students: {totalStudents}</p>
-      <p>Present: {presentCount}</p>
-      <p>Absent: {absentCount}</p>
 
+      <div className="stats-row">
+        <div className="stat-card total">
+          <span className="stat-label">Total Students</span>
+          <span className="stat-number">{totalStudents}</span>
+        </div>
+        <div className="stat-card present">
+          <span className="stat-label">Present</span>
+          <span className="stat-number">{presentCount}</span>
+        </div>
+        <div className="stat-card absent">
+          <span className="stat-label">Absent</span>
+          <span className="stat-number">{absentCount}</span>
+        </div>
+      </div>
+      
+      
       <h2>Add Student</h2>
-      <form onSubmit={addStudent}>
+     <form className="add-form" onSubmit={addStudent}>
         <input
           type="text"
-          placeholder="Studetn ID"
+          placeholder="Student ID"
           value={newId}
           onChange={(e) => setNewId(e.target.value)}
           />
@@ -87,17 +101,34 @@ function App() {
       <h2>Student List</h2>
 
       <input
+      className="search-input"
       type="text"
       placeholder="Search by name or ID..."
       value={searchTerm}
       onChange={(e) => setSearchTerm(e.target.value)}
       />
 
-      <ul>
+     <ul className="student-list">
         {filteredStudents.map((student) => (
-          <li key={student.id}>
-            {student.id} - {student.name} ({student.status})
-            <button onClick={() => toggleAttendance(student.id)}>
+          <li key={student.id} className="student-item">
+            <div className="student-info">
+              <span className="student-name">
+                {student.id} - {student.name}
+              </span>
+              <span
+                className={`status-badge ${
+                  student.status === "Present" ? "badge-present" : "badge-absent"
+                }`}
+              >
+                {student.status}
+              </span>
+            </div>
+            <button
+              className={`toggle-btn ${
+                student.status === "Present" ? "btn-absent" : "btn-present"
+              }`}
+              onClick={() => toggleAttendance(student.id)}
+            >
               Mark {student.status === "Present" ? "Absent" : "Present"}
             </button>
           </li>
